@@ -53,7 +53,8 @@ jobs:
             echo "::error::The release commit must be merged into master."
             exit 1
           fi
-          if ! grep -Fxq "\$plugin->release = '${RELEASE_TAG#v}';" version.php; then
+          release=$(awk -F "['\"]" '/^[[:space:]]*\$plugin->release[[:space:]]*=/ { print $2 }' version.php)
+          if [[ "$release" != "${RELEASE_TAG#v}" ]]; then
             echo "::error::The tag must match the release in version.php."
             exit 1
           fi
