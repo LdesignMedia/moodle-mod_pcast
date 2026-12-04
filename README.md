@@ -39,6 +39,14 @@ See the Moodle documentation for details:
 Please report issues for this Moodle 5.x version to the maintained repository:
 <https://github.com/LdesignMedia/moodle-mod_pcast/issues>.
 
+## Moodle Marketplace releases
+
+1. Bump the numeric build in `version.php` and set `$plugin->release = '5.3.0';`, using the actual release number.
+2. Merge the version update into `master` after CI passes. Publish a GitHub Release from that commit with the matching tag, for example `v5.3.0`.
+3. Check the **Release to Moodle Marketplace** workflow and confirm the new version on the [Pcast Marketplace listing](https://marketplace.moodle.com/plugins/mod_pcast/versions).
+
+The workflow uses the `MOODLE_MARKETPLACE_TOKEN` Actions secret and takes its release notes from the GitHub Release. To retry a failed submission, run the workflow manually with the existing tag.
+
 ## Credits
 
 Pcast was originally created by **Stephen Bourget** (most of the coding and design) with
