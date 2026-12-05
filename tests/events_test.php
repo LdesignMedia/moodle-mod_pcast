@@ -39,6 +39,7 @@ final class events_test extends \advanced_testcase {
      * Setup test.
      */
     public function setUp(): void {
+        parent::setUp();
         $this->resetAfterTest();
     }
 

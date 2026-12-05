@@ -24,6 +24,7 @@
  */
 
 namespace mod_pcast;
+
 defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
@@ -48,6 +49,7 @@ final class search_test extends \advanced_testcase {
      * Set up the test.
      */
     public function setUp(): void {
+        parent::setUp();
         $this->resetAfterTest(true);
         set_config('enableglobalsearch', true);
 

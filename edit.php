@@ -49,7 +49,8 @@ if (!empty($id)) {
 $PAGE->set_url($url);
 $PAGE->set_context($context);
 
-if ($id) { // If the entry is specified.
+if ($id) {
+    // If the entry is specified.
     if (!has_capability('mod/pcast:write', $context)) {
         throw new moodle_exception('noeditprivlidges', 'pcast', new moodle_url('/mod/pcast/view.php', ['id' => $cmid]));
     }
@@ -96,7 +97,8 @@ if ($id) { // If the entry is specified.
             );
         }
     }
-} else { // A new entry.
+} else {
+    // A new entry.
     require_capability('mod/pcast:write', $context);
 
     // Enforce the "Allow users to post episodes" setting server side. Previously it only controlled whether the
