@@ -70,7 +70,8 @@ $PAGE->set_context($context);
 
 $manageentries = has_capability('mod/pcast:manage', $context);
 
-if (($episode->userid != $USER->id) && !$manageentries) { // Guest id is never matched, no need for special check here.
+if (($episode->userid != $USER->id) && !$manageentries) {
+    // Guest id is never matched, no need for special check here.
     throw new moodle_exception('nopermissiontodelepisode', 'pcast');
 }
 $ineditperiod = ((time() - $episode->timecreated < $CFG->maxeditingtime));

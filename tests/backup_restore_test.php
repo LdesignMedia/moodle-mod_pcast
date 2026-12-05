@@ -23,6 +23,7 @@
  */
 
 namespace mod_pcast;
+
 defined('MOODLE_INTERNAL') || die();
 
 global $CFG;

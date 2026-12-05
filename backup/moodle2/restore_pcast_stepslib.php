@@ -118,7 +118,8 @@ class restore_pcast_activity_structure_step extends restore_activity_structure_s
         $data->contextid = $this->task->get_contextid();
         $data->itemid    = $this->get_new_parentid('pcast_episode');
 
-        if ($data->scaleid < 0) { // Scale found, get the mapping.
+        if ($data->scaleid < 0) {
+            // Scale found, get the mapping.
             $data->scaleid = -($this->get_mappingid('scale', abs($data->scaleid)));
         }
         $data->rating = $data->value;
@@ -144,7 +145,8 @@ class restore_pcast_activity_structure_step extends restore_activity_structure_s
     protected function process_pcast_tag($data) {
 
         $data = (object)$data;
-        if (!core_tag_tag::is_enabled('mod_pcast', 'pcast_episodes')) { // Tags disabled in server, nothing to process.
+        if (!core_tag_tag::is_enabled('mod_pcast', 'pcast_episodes')) {
+            // Tags disabled in server, nothing to process.
             return;
         }
 

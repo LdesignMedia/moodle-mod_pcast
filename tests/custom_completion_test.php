@@ -25,6 +25,7 @@
 declare(strict_types=1);
 
 namespace mod_pcast;
+
 defined('MOODLE_INTERNAL') || die();
 
 use advanced_testcase;
