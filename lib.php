@@ -816,6 +816,12 @@ function pcast_pluginfile($course, $cm, $context, $filearea, $args, $forcedownlo
         return false;
     }
 
+    // RSS enclosures use the same file URLs as the activity. A feed URL does not grant course access.
+    require_login($course, true, $cm, false, true);
+    if (!has_capability('mod/pcast:view', $context)) {
+        return false;
+    }
+
     if ($filearea === 'episode' || $filearea === 'summary') {
         $episodeid = (int)array_shift($args);
 
@@ -832,6 +838,12 @@ function pcast_pluginfile($course, $cm, $context, $filearea, $args, $forcedownlo
         if ($pcast->requireapproval && !$episode->approved && !has_capability('mod/pcast:approve', $context)) {
             return false;
         }
+
+        require_once($CFG->dirroot . '/mod/pcast/locallib.php');
+        if (!pcast_episode_allowed_viewing($episode, $cm, groups_get_activity_groupmode($cm))) {
+            return false;
+        }
+
         $relativepath = implode('/', $args);
         $filecontext = context_module::instance($cm->id);
         $fullpath = "/$filecontext->id/mod_pcast/$filearea/$episodeid/$relativepath";

@@ -5,7 +5,7 @@
 Pcast is a Moodle activity module for publishing and subscribing to podcasts inside a
 course. Teachers and (optionally) students can post audio or video episodes, which are
 moderated, rated, commented on, tagged, and published as a standards-compliant RSS feed
-that learners can subscribe to in any podcast client, including iTunes/Apple Podcasts.
+that learners can subscribe to in a podcast client.
 
 ## Requirements
 
@@ -33,6 +33,17 @@ See the Moodle documentation for details:
 - Teachers can restrict uploads to specific file types.
 - All activity is logged through the Moodle events API.
 - Implements the Moodle Privacy API (GDPR).
+
+## Access to podcast files
+
+Episode media, summary attachments and artwork require Moodle course access and
+the permission to view the activity. Episode files also respect moderation and
+group restrictions. Moodle's guest access settings still apply.
+
+An RSS subscription alone does not grant access to media. Podcast apps that do
+not share a Moodle session may show the feed but cannot play private episodes.
+Open the episode in Moodle to listen. When upgrading, replace the old plugin
+directory so the discontinued Windows helpers are removed from disk.
 
 ## Bug reports and feature requests
 
@@ -62,7 +73,8 @@ while preserving the original authors' work and copyright.
 ### Third-party libraries
 
 - [getID3](https://www.getid3.org/) v1.9.24 by James Heinrich, used to read media metadata,
-  bundled under the GPL v3. See `thirdpartylibs.xml` and `lib/getid3/`.
+  bundled under the GPL v3. The optional Windows helper binaries are omitted.
+  Some formats may lack duration metadata on Windows. See `thirdpartylibs.xml` and `lib/getid3/`.
 
 ## License
 
