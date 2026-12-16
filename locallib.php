@@ -631,6 +631,11 @@ function pcast_episode_allowed_viewing($episode, $cm, $groupmode) {
         return true;
     }
 
+    // Group zero means all participants to get_enrolled_users(), not an empty group.
+    if ($groupmode == SEPARATEGROUPS && !$currentgroup) {
+        return false;
+    }
+
     // Get Group members.
     $members = get_enrolled_users($context, 'mod/pcast:write', $currentgroup, 'u.id', 'u.id ASC');
 

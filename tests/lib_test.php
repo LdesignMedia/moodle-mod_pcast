@@ -39,6 +39,58 @@ require_once($CFG->dirroot . '/mod/pcast/locallib.php');
  */
 final class lib_test extends \advanced_testcase {
     /**
+     * A file request must go through Moodle course access before looking up the file.
+     *
+     */
+    public function test_pluginfile_requires_course_access(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $generator = $this->getDataGenerator();
+        $course = $generator->create_course();
+        $pcast = $generator->create_module('pcast', ['course' => $course->id]);
+        $context = \context_module::instance($pcast->cmid);
+        $episode = $generator->get_plugin_generator('mod_pcast')->create_content($pcast);
+        set_config('autologinguests', 0);
+        $this->setUser(null);
+        $cm = get_fast_modinfo($course)->get_cm($pcast->cmid);
+
+        $this->expectException(\core\exception\require_login_exception::class);
+        pcast_pluginfile($course, $cm, $context, 'episode', [$episode->id, 'audio.mp3'], false);
+    }
+
+    /**
+     * Separate groups must not treat a learner without a group as a member of all groups.
+     *
+     */
+    public function test_episode_visibility_in_separate_groups(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $generator = $this->getDataGenerator();
+        $course = $generator->create_course();
+        $pcast = $generator->create_module('pcast', ['course' => $course->id, 'groupmode' => SEPARATEGROUPS]);
+        $author = $generator->create_and_enrol($course);
+        $member = $generator->create_and_enrol($course);
+        $outsider = $generator->create_and_enrol($course);
+        $group = $generator->create_group(['courseid' => $course->id]);
+        $generator->create_group_member(['groupid' => $group->id, 'userid' => $author->id]);
+        $generator->create_group_member(['groupid' => $group->id, 'userid' => $member->id]);
+        $episode = $generator->get_plugin_generator('mod_pcast')->create_content($pcast, [
+            'userid' => $author->id,
+            'approved' => 1,
+        ]);
+
+        $this->setUser($outsider);
+        $cm = get_fast_modinfo($course)->get_cm($pcast->cmid);
+        $this->assertFalse(pcast_episode_allowed_viewing($episode, $cm, groups_get_activity_groupmode($cm)));
+
+        $this->setUser($member);
+        $cm = get_fast_modinfo($course)->get_cm($pcast->cmid);
+        $this->assertTrue(pcast_episode_allowed_viewing($episode, $cm, groups_get_activity_groupmode($cm)));
+        $episode->approved = 0;
+        $this->assertFalse(pcast_episode_allowed_viewing($episode, $cm, groups_get_activity_groupmode($cm)));
+    }
+
+    /**
      * Test calendar event creation.
      *
      */
