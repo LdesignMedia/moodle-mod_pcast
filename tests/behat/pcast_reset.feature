@@ -118,14 +118,17 @@ Feature: Pcast reset
     And I press "Save changes"
     And I should see "Test episode name"
     And I should see "Test episode summary"
+    And I log out
+    And I am on the "Test podcast name" Activity page logged in as "student1"
     And I follow "View"
     And I follow "audio/mp3"
     And I wait until the page is ready
     And I press the "back" button in the browser
-    And I follow "Course 1"
-    And I am on the "Test podcast name" Activity page
+    And I log out
+    And I am on the "Test podcast name" Activity page logged in as "teacher1"
     And I follow "View"
-    And I should see "5" in the "Total views" "table_row"
+    And I select "Episode Views" from the "Browse the podcast using this index" singleselect
+    And I should see "Student 1" in the "table.views" "css_element"
     When I am on the "Course 1" "reset" page
     And I press "Deselect all"
     And I expand all fieldsets
@@ -140,10 +143,8 @@ Feature: Pcast reset
     And I should see "Test episode name"
     And I should see "Test episode summary"
     And I follow "View"
-   # And I follow "audio/mp3"
-   # And I wait until the page is ready
-   # And I press the "back" button in the browser
-    And I should see "1" in the "Total views" "table_row"
+    And I select "Episode Views" from the "Browse the podcast using this index" singleselect
+    And I should not see "Student 1"
 
   Scenario: Use course reset to remove all episode ratings
     Given I am on the "Test podcast name" Activity page logged in as "teacher1"
