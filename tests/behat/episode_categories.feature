@@ -72,15 +72,13 @@ Feature: A teacher can create a podcast activity and users can assign categories
     And I should see "Student 4 Episode"
     And I select "Browse by category" from the "Browse the podcast using this index" singleselect
 
-    And I set the field "hook" to "K-12"
-    And I click on "K-12" "option" in the "#catmenu select" "css_element"
+    And I select "K-12" from the "Categories" singleselect
     And I should not see "Student 1 Episode"
     And I should not see "Student 2 Episode"
     And I should not see "Student 3 Episode"
     And I should see "Student 4 Episode"
 
-    And I set the field "hook" to "Shopping"
-    And I click on "Shopping" "option" in the "#catmenu select" "css_element"
+    And I select "Shopping" from the "Categories" singleselect
     And I should not see "Student 1 Episode"
     And I should see "Student 2 Episode"
     And I should not see "Student 3 Episode"
