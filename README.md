@@ -38,7 +38,8 @@ See the Moodle documentation for details:
 
 Episode media, summary attachments and artwork require Moodle course access and
 the permission to view the activity. Episode files also respect moderation and
-group restrictions. Moodle's guest access settings still apply.
+group restrictions. Summary attachments always download. Episode media and
+artwork can still display inline. Moodle's guest access settings still apply.
 
 An RSS subscription alone does not grant access to media. Podcast apps that do
 not share a Moodle session may show the feed but cannot play private episodes.
