@@ -797,6 +797,17 @@ function mod_pcast_get_file_info($browser, $areas, $course, $cm, $context, $file
 }
 
 /**
+ * Summary attachments must download even when the caller requests inline display.
+ *
+ * @param string $filearea Pcast file area
+ * @param bool $forcedownload Whether the caller requested a download
+ * @return bool Whether Moodle must serve the file as an attachment
+ */
+function pcast_force_download(string $filearea, bool $forcedownload): bool {
+    return $filearea === 'summary' || $forcedownload;
+}
+
+/**
  * Serves all files for the pcast module.
  *
  * @param stdClass $course
@@ -861,7 +872,7 @@ function pcast_pluginfile($course, $cm, $context, $filearea, $args, $forcedownlo
         }
 
         // Finally send the file.
-        send_stored_file($file, 0, 0, $forcedownload, $options); // Download MUST be forced - security!
+        send_stored_file($file, 0, 0, pcast_force_download($filearea, $forcedownload), $options);
     } else if ($filearea === 'logo') {
         $relativepath = implode('/', $args);
         $filecontext = context_module::instance($cm->id);
@@ -873,7 +884,7 @@ function pcast_pluginfile($course, $cm, $context, $filearea, $args, $forcedownlo
         }
 
         // Finally send the file.
-        send_stored_file($file, 0, 0, $forcedownload, $options); // Download MUST be forced - security!
+        send_stored_file($file, 0, 0, pcast_force_download($filearea, $forcedownload), $options);
     }
 
     return false;

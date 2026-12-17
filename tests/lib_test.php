@@ -39,6 +39,16 @@ require_once($CFG->dirroot . '/mod/pcast/locallib.php');
  */
 final class lib_test extends \advanced_testcase {
     /**
+     * Summary attachments always download. Episode media and artwork retain their requested disposition.
+     */
+    public function test_file_download_policy(): void {
+        foreach (['summary', 'episode', 'logo'] as $area) {
+            $this->assertTrue(pcast_force_download($area, true));
+            $this->assertSame($area === 'summary', pcast_force_download($area, false));
+        }
+    }
+
+    /**
      * A file request must go through Moodle course access before looking up the file.
      *
      */
