@@ -323,12 +323,12 @@ function pcast_user_outline($course, $user, $mod, $pcast) {
         $lastentry = array_pop($entries);
         $result->time = $lastentry->timemodified;
         if ($grade) {
-            $result->info .= ', ' . get_string('grade') . ': ' . $grade->str_long_grade;
+            $result->info .= ', ' . get_string('gradenoun') . ': ' . $grade->str_long_grade;
         }
         return $result;
     } else if ($grade) {
         $result = new stdClass();
-        $result->info = get_string('grade') . ': ' . $grade->str_long_grade;
+        $result->info = get_string('gradenoun') . ': ' . $grade->str_long_grade;
         // Datesubmitted == time created. dategraded == time modified or time overridden.
         // If grade was last modified by the user themselves use date graded. Otherwise use date submitted.
         // TODO: move this copied & pasted code somewhere in the grades API. See MDL-26704.
@@ -421,7 +421,7 @@ function pcast_user_complete($course, $user, $mod, $pcast) {
     $grades = grade_get_grades($course->id, 'mod', 'pcast', $pcast->id, $user->id);
     if (!empty($grades->items[0]->grades)) {
         $grade = reset($grades->items[0]->grades);
-        echo $OUTPUT->container(get_string('grade') . ': ' . $grade->str_long_grade);
+        echo $OUTPUT->container(get_string('gradenoun') . ': ' . $grade->str_long_grade);
         if ($grade->str_feedback) {
             echo $OUTPUT->container(get_string('feedback') . ': ' . $grade->str_feedback);
         }
